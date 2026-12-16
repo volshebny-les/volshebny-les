@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
+ 
 <header>
 <div class="wrap nav">
 <div class="logo">🐴 Волшебный лес</div>
@@ -22,7 +22,7 @@
 <button class="burger" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
 </div>
 </header>
-
+ 
 <section class="hero">
 <div class="wrap">
 <h1>Конные прогулки в Златоусте</h1>
@@ -32,7 +32,7 @@
 <p class="note">Запись предварительная: <a href="tel:+79124042950" style="text-decoration:underline">+7 (912) 404-29-50</a> · <a href="https://vk.ru/volshebstvo_zlat" target="_blank" style="text-decoration:underline">ВКонтакте</a></p>
 </div>
 </section>
-
+ 
 <section id="about" class="white">
 <div class="wrap about">
 <div>
@@ -44,7 +44,7 @@
 <img src="2.jpg" alt="Наши лошади">
 </div>
 </section>
-
+ 
 <section>
 <div class="wrap">
 <h2>Почему выбирают нас</h2>
@@ -56,7 +56,7 @@
 </div>
 </div>
 </section>
-
+ 
 <section id="prices" class="white">
 <div class="wrap">
 <h2>Маршруты и цены</h2>
@@ -69,7 +69,7 @@
 </table>
 </div>
 </section>
-
+ 
 <section id="gallery">
 <div class="wrap">
 <h2>Фото с прогулок</h2>
@@ -82,7 +82,7 @@
 </div>
 </div>
 </section>
-
+ 
 <section id="safety" class="dark">
 <div class="wrap">
 <h2>Безопасность</h2>
@@ -96,12 +96,12 @@
 </ul>
 </div>
 </section>
-
+ 
 <section id="book" class="white">
 <div class="wrap">
 <h2>Записаться на прогулку</h2>
 <p class="lead">Оставьте заявку или сразу позвоните / напишите ВКонтакте.</p>
-  >
+<form id="f" autocomplete="off" onsubmit="sendForm(event)">
 <div class="row">
 <div><label>Имя *</label><input name="name" autocomplete="off" required placeholder="Ваше имя"></div>
 <div><label>Телефон *</label><input name="phone" type="tel" autocomplete="off" required placeholder="+7 (___) ___-__-__"></div>
@@ -122,7 +122,7 @@
 </form>
 </div>
 </section>
-
+ 
 <section id="contacts">
 <div class="wrap">
 <h2>Контакты</h2>
@@ -133,72 +133,72 @@
 <li>💬 <b>ВКонтакте:</b> <a href="https://vk.ru/volshebstvo_zlat" target="_blank">vk.ru/volshebstvo_zlat</a></li>
 <li>🕒 <b>Режим:</b> только по предварительной записи</li>
 </ul>
-<div class="map">Здесь будет карта:
-Златоуст, ул. Виктора Геппа, 203</div>
+<div class="map">Здесь будет карта:<br>Златоуст, ул. Виктора Геппа, 203</div>
 </div>
 </div>
 </section>
-
+ 
 <footer>
 <div class="wrap">© <span id="y"></span> Конный клуб «Волшебный лес», Златоуст</div>
 </footer>
-
+ 
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
-
+ 
 function sendForm(e) {
-  e.preventDefault();
-  const f = e.target;
-  const ok = document.getElementById('ok');
-  const btn = f.querySelector('button[type="submit"]');
-  btn.disabled = true;
-  btn.textContent = 'Отправка...';
-
-  const text =
-    'Новая заявка с сайта!\n' +
-    'Имя: ' + f.name.value + '\n' +
-    'Телефон: ' + f.phone.value + '\n' +
-    (f.date.value ? 'Дата: ' + f.date.value + '\n' : '') +
-    (f.time.value ? 'Время: ' + f.time.value + '\n' : '') +
-    'Человек: ' + f.people.value + '\n' +
-    'Маршрут: ' + f.route.value + '\n' +
-    (f.comment.value ? 'Комментарий: ' + f.comment.value : '');
-
-  const params = new URLSearchParams();
-  params.append('access_token', 'vk1.a.4dc9BMBvJ9UdTWxGN6wk34Ft4QIR47t2C3tFvjrr7LJHOTyGMZypqGZd-OqqgKl8LNtmLZ1Y4Uq3Jp-NdjWgftuq43CVH18KkE5rhwiqv_vNNksuxlRypgWSdld6xLmuOHv114wcExvp5gcj0frZwz_fTlQpp0NZ2UGovY_M1k23_GtmDz9-HNbuzwde0e1F62IBrHaZWJhEIT-1TNqBzA');
-  params.append('user_id', '394867747');
-  params.append('random_id', String(Math.floor(Math.random() * 2147483647)));
-  params.append('message', text);
-  params.append('v', '5.199');
-
-  fetch('https://api.vk.com/method/messages.send', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: params.toString()
-  })
-  .then(r => r.json())
-  .then(data => {
-    if (data.response) {
-      ok.style.display = 'block';
-      ok.textContent = 'Спасибо! Заявка отправлена, мы свяжемся с вами.';
-      f.reset();
-    } else {
-      console.error('VK error:', data);
-      ok.style.display = 'block';
-      ok.innerHTML = 'Не удалось отправить автоматически. Пожалуйста, позвоните: <a href="tel:+79124042950"><b>+7 (912) 404-29-50</b></a> или напишите <a href="https://vk.ru/volshebstvo_zlat" target="_blank"><b>ВКонтакте</b></a>.';
-    }
-  })
-  .catch(err => {
-    console.error(err);
-    ok.style.display = 'block';
-    ok.innerHTML = 'Ошибка сети. Пожалуйста, позвоните: <a href="tel:+79124042950"><b>+7 (912) 404-29-50</b></a>.';
-  })
-  .finally(() => {
-    btn.disabled = false;
-    btn.textContent = 'Отправить заявку';
-  });
+  e.preventDefault();
+  const f = e.target;
+  const ok = document.getElementById('ok');
+  const btn = f.querySelector('button[type="submit"]');
+  btn.disabled = true;
+  btn.textContent = 'Отправка...';
+ 
+  const text =
+    'Новая заявка с сайта!\n' +
+    'Имя: ' + f.name.value + '\n' +
+    'Телефон: ' + f.phone.value + '\n' +
+    (f.date.value ? 'Дата: ' + f.date.value + '\n' : '') +
+    (f.time.value ? 'Время: ' + f.time.value + '\n' : '') +
+    'Человек: ' + f.people.value + '\n' +
+    'Маршрут: ' + f.route.value + '\n' +
+    (f.comment.value ? 'Комментарий: ' + f.comment.value : '');
+ 
+  const cbName = 'vkCb_' + Date.now();
+  window[cbName] = function(data) {
+    delete window[cbName];
+    btn.disabled = false;
+    btn.textContent = 'Отправить заявку';
+    if (data && data.response) {
+      ok.style.display = 'block';
+      ok.textContent = 'Спасибо! Заявка отправлена, мы свяжемся с вами.';
+      f.reset();
+    } else {
+      console.error('VK error:', data);
+      ok.style.display = 'block';
+      ok.innerHTML = 'Не удалось отправить автоматически. Пожалуйста, позвоните: <a href="tel:+79124042950"><b>+7 (912) 404-29-50</b></a> или напишите <a href="https://vk.ru/volshebstvo_zlat" target="_blank"><b>ВКонтакте</b></a>.';
+    }
+  };
+ 
+  const p = new URLSearchParams();
+  p.append('access_token', 'vk1.a.4dc9BMBvJ9UdTWxGN6wk34Ft4QIR47t2C3tFvjrr7LJHOTyGMZypqGZd-OqqgKl8LNtmLZ1Y4Uq3Jp-NdjWgftuq43CVH18KkE5rhwiqv_vNNksuxlRypgWSdld6xLmuOHv114wcExvp5gcj0frZwz_fTlQpp0NZ2UGovY_M1k23_GtmDz9-HNbuzwde0e1F62IBrHaZWJhEIT-1TNqBzA');
+  p.append('user_id', '394867747');
+  p.append('random_id', String(Math.floor(Math.random() * 2147483647)));
+  p.append('message', text);
+  p.append('v', '5.199');
+  p.append('callback', cbName);
+ 
+  const s = document.createElement('script');
+  s.src = 'https://api.vk.com/method/messages.send?' + p.toString();
+  s.onerror = function() {
+    delete window[cbName];
+    btn.disabled = false;
+    btn.textContent = 'Отправить заявку';
+    ok.style.display = 'block';
+    ok.innerHTML = 'Ошибка сети. Пожалуйста, позвоните: <a href="tel:+79124042950"><b>+7 (912) 404-29-50</b></a>.';
+  };
+  document.body.appendChild(s);
+  setTimeout(function(){ s.remove(); }, 10000);
 }
 </script>
 </body>
 </html>
-<form id="f" autocomplete="off" onsubmit="sendForm(event)"
