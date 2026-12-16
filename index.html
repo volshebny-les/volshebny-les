@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
@@ -101,15 +101,10 @@
 <div class="wrap">
 <h2>Записаться на прогулку</h2>
 <p class="lead">Оставьте заявку или сразу позвоните / напишите ВКонтакте.</p>
-<form id="f" onsubmit="sendForm(event)">
+  >
 <div class="row">
-Конный клуб "Волшебный лес". г. Златоуст
-Конный клуб "Волшебный лес". г. Златоуст
-1343 подписчика
-
-
-<div><label>Имя *</label><input name="name" required placeholder="Ваше имя"></div>
-<div><label>Телефон *</label><input name="phone" type="tel" required placeholder="+7 (___) ___-__-__"></div>
+<div><label>Имя *</label><input name="name" autocomplete="off" required placeholder="Ваше имя"></div>
+<div><label>Телефон *</label><input name="phone" type="tel" autocomplete="off" required placeholder="+7 (___) ___-__-__"></div>
 <div><label>Дата</label><input name="date" type="date"></div>
 <div><label>Время</label><input name="time" type="time"></div>
 <div><label>Человек</label><select name="people"><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></div>
@@ -120,10 +115,10 @@
 <option>Пока не знаю</option>
 </select></div>
 </div>
-<div class="row"><div class="full"><label>Комментарий</label><textarea name="comment" rows="2" placeholder="Опыт, пожелания"></textarea></div></div>
+<div class="row"><div class="full"><label>Комментарий</label><textarea name="comment" rows="2" autocomplete="off" placeholder="Опыт, пожелания"></textarea></div></div>
 <button class="btn" type="submit" style="width:100%">Отправить заявку</button>
 <p style="font-size:13px;color:#777;margin-top:10px">Срочно? Позвоните: <a href="tel:+79124042950" style="color:#2c4128;font-weight:bold">+7 (912) 404-29-50</a></p>
-<div class="ok" id="ok">Спасибо! Позвоните нам или напишите ВКонтакте, чтобы мы точно получили заявку.</div>
+<div class="ok" id="ok">Спасибо! Заявка отправлена, мы свяжемся с вами.</div>
 </form>
 </div>
 </section>
@@ -149,12 +144,61 @@
 </footer>
 
 <script>
-document.getElementById('y').textContent=new Date().getFullYear();
-function sendForm(e){
-e.preventDefault();
-document.getElementById('ok').style.display='block';
-document.getElementById('f').reset();
+document.getElementById('y').textContent = new Date().getFullYear();
+
+function sendForm(e) {
+  e.preventDefault();
+  const f = e.target;
+  const ok = document.getElementById('ok');
+  const btn = f.querySelector('button[type="submit"]');
+  btn.disabled = true;
+  btn.textContent = 'Отправка...';
+
+  const text =
+    'Новая заявка с сайта!\n' +
+    'Имя: ' + f.name.value + '\n' +
+    'Телефон: ' + f.phone.value + '\n' +
+    (f.date.value ? 'Дата: ' + f.date.value + '\n' : '') +
+    (f.time.value ? 'Время: ' + f.time.value + '\n' : '') +
+    'Человек: ' + f.people.value + '\n' +
+    'Маршрут: ' + f.route.value + '\n' +
+    (f.comment.value ? 'Комментарий: ' + f.comment.value : '');
+
+  const params = new URLSearchParams();
+  params.append('access_token', 'vk1.a.4dc9BMBvJ9UdTWxGN6wk34Ft4QIR47t2C3tFvjrr7LJHOTyGMZypqGZd-OqqgKl8LNtmLZ1Y4Uq3Jp-NdjWgftuq43CVH18KkE5rhwiqv_vNNksuxlRypgWSdld6xLmuOHv114wcExvp5gcj0frZwz_fTlQpp0NZ2UGovY_M1k23_GtmDz9-HNbuzwde0e1F62IBrHaZWJhEIT-1TNqBzA');
+  params.append('user_id', '394867747');
+  params.append('random_id', String(Math.floor(Math.random() * 2147483647)));
+  params.append('message', text);
+  params.append('v', '5.199');
+
+  fetch('https://api.vk.com/method/messages.send', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: params.toString()
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.response) {
+      ok.style.display = 'block';
+      ok.textContent = 'Спасибо! Заявка отправлена, мы свяжемся с вами.';
+      f.reset();
+    } else {
+      console.error('VK error:', data);
+      ok.style.display = 'block';
+      ok.innerHTML = 'Не удалось отправить автоматически. Пожалуйста, позвоните: <a href="tel:+79124042950"><b>+7 (912) 404-29-50</b></a> или напишите <a href="https://vk.ru/volshebstvo_zlat" target="_blank"><b>ВКонтакте</b></a>.';
+    }
+  })
+  .catch(err => {
+    console.error(err);
+    ok.style.display = 'block';
+    ok.innerHTML = 'Ошибка сети. Пожалуйста, позвоните: <a href="tel:+79124042950"><b>+7 (912) 404-29-50</b></a>.';
+  })
+  .finally(() => {
+    btn.disabled = false;
+    btn.textContent = 'Отправить заявку';
+  });
 }
 </script>
 </body>
 </html>
+<form id="f" autocomplete="off" onsubmit="sendForm(event)"
