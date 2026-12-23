@@ -4,202 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Конные прогулки в Златоусте — «Волшебный лес»</title>
-<meta name="description" content="Конные прогулки в Златоусте. 30 мин — 900 ₽, час — 1800 ₽, конные походы от 5000 ₽. Спокойные лошади, инструктор рядом. Новичков водим в поводу. Запись предварительная: +7 912 404-29-50, ВК.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
- 
-<header>
-<div class="wrap nav">
-<div class="logo">🐴 Волшебный лес</div>
-<nav class="menu" id="menu">
-<a href="#about">О клубе</a>
-<a href="#prices">Цены</a>
-<a href="#gallery">Фото</a>
-<a href="#contacts">Контакты</a>
-<a href="#book" class="btn">Записаться</a>
-</nav>
-<button class="burger" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
-</div>
-</header>
- 
-<section class="hero">
-<div class="wrap">
-<h1>Конные прогулки в Златоусте</h1>
-<p>Конный клуб «Волшебный лес». Спокойные лошади, инструктор рядом. Новичков водим в поводу — можно попробовать с нуля.</p>
-<a href="#book" class="btn">Записаться на прогулку</a>
-<a href="#prices" class="btn btn2">Цены</a>
-<p class="note">Запись предварительная: <a href="tel:+79124042950" style="text-decoration:underline">+7 (912) 404-29-50</a> · <a href="https://vk.ru/volshebstvo_zlat" target="_blank" style="text-decoration:underline">ВКонтакте</a></p>
-</div>
-</section>
- 
-<section id="about" class="white">
-<div class="wrap about">
-<div>
-<h2>О клубе «Волшебный лес»</h2>
-<p>Мы находимся в Златоусте, ул. Виктора Геппа, 203. Проводим конные прогулки в спокойном темпе.</p>
-<p>Лошади спокойные, инструктор всегда рядом. Если вы никогда не сидели в седле — новичков водим в поводу, всё объясним и поможем.</p>
-<p>Запись строго предварительная — количество мест ограничено.</p>
-</div>
-<img src="2.jpg" alt="Наши лошади">
-</div>
-</section>
- 
-<section>
-<div class="wrap">
-<h2>Почему выбирают нас</h2>
-<div class="cards">
-<div class="card"><h3>Безопасность</h3><p>Спокойные лошади, инструктаж и контроль инструктора.</p></div>
-<div class="card"><h3>Для новичков</h3><p>Новичков водим в поводу. Поможем сесть в седло.</p></div>
-<div class="card"><h3>Спокойный темп</h3><p>Без гонки и суеты — комфортно даже в первый раз.</p></div>
-<div class="card"><h3>Небольшие группы</h3><p>Спокойная атмосфера без толпы и спешки.</p></div>
-</div>
-</div>
-</section>
- 
-<section id="prices" class="white">
-<div class="wrap">
-<h2>Маршруты и цены</h2>
-<p class="lead">Запись предварительная. Цены за одного человека.</p>
-<table>
-<tr><th>Прогулка</th><th>Время</th><th>Что входит</th><th>Цена</th></tr>
-<tr><td>Короткая прогулка</td><td>30 минут</td><td>Инструктаж, лошадь, инструктор (новичков — в поводу)</td><td>900 ₽</td></tr>
-<tr><td>Прогулка на час</td><td>1 час</td><td>Конная прогулка, инструктор</td><td>1 800 ₽</td></tr>
-<tr><td>Конный поход</td><td>по договорённости</td><td>Длительный маршрут, инструктор</td><td>от 5 000 ₽</td></tr>
-</table>
-</div>
-</section>
- 
-<section id="gallery">
-<div class="wrap">
-<h2>Фото с прогулок</h2>
-<p class="lead">Лошади, прогулки и наши гости.</p>
-<div class="gal">
-<img src="3.jpg" alt="Прогулка">
-<img src="4.jpg" alt="Фотосессия с лошадью">
-<img src="5.jpg" alt="Лошадь">
-<img src="6.jpg" alt="Зимняя прогулка">
-</div>
-</div>
-</section>
- 
-<section id="safety" class="dark">
-<div class="wrap">
-<h2>Безопасность</h2>
-<ul>
-<li>Запись строго предварительная — мест ограничено.</li>
-<li>Приходите за 15–20 минут до начала.</li>
-<li>Одежда: удобные брюки и закрытая обувь, без длинных шарфов.</li>
-<li>Дети — в сопровождении взрослых (условия уточняйте при записи).</li>
-<li>В плохую погоду прогулка переносится, предупредим заранее.</li>
-<li>Фотосъёмка разрешена, но слушайте инструктора.</li>
-</ul>
-</div>
-</section>
- 
-<section id="book" class="white">
-<div class="wrap">
-<h2>Записаться на прогулку</h2>
-<p class="lead">Оставьте заявку или сразу позвоните / напишите ВКонтакте.</p>
-<form id="f" autocomplete="off" onsubmit="sendForm(event)">
-<div class="row">
-<div><label>Имя *</label><input name="name" autocomplete="off" required placeholder="Ваше имя"></div>
-<div><label>Телефон *</label><input name="phone" type="tel" autocomplete="off" required placeholder="+7 (___) ___-__-__"></div>
-<div><label>Дата</label><input name="date" type="date"></div>
-<div><label>Время</label><input name="time" type="time"></div>
-<div><label>Человек</label><select name="people"><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></div>
-<div><label>Маршрут</label><select name="route">
-<option>30 минут — 900 ₽</option>
-<option>1 час — 1 800 ₽</option>
-<option>Конный поход — от 5 000 ₽</option>
-<option>Пока не знаю</option>
-</select></div>
-</div>
-<div class="row"><div class="full"><label>Комментарий</label><textarea name="comment" rows="2" autocomplete="off" placeholder="Опыт, пожелания"></textarea></div></div>
-<button class="btn" type="submit" style="width:100%">Отправить заявку</button>
-<p style="font-size:13px;color:#777;margin-top:10px">Срочно? Позвоните: <a href="tel:+79124042950" style="color:#2c4128;font-weight:bold">+7 (912) 404-29-50</a></p>
-<div class="ok" id="ok">Спасибо! Заявка отправлена, мы свяжемся с вами.</div>
-</form>
-</div>
-</section>
- 
-<section id="contacts">
-<div class="wrap">
-<h2>Контакты</h2>
-<div class="grid2">
-<ul class="contact">
-<li>📍 <b>Адрес:</b> Златоуст, ул. Виктора Геппа, 203</li>
-<li>📞 <b>Телефон:</b> <a href="tel:+79124042950">+7 (912) 404-29-50</a></li>
-<li>💬 <b>ВКонтакте:</b> <a href="https://vk.ru/volshebstvo_zlat" target="_blank">vk.ru/volshebstvo_zlat</a></li>
-<li>🕒 <b>Режим:</b> только по предварительной записи</li>
-</ul>
-<div class="map">Здесь будет карта:<br>Златоуст, ул. Виктора Геппа, 203</div>
-</div>
-</div>
-</section>
- 
-<footer>
-<div class="wrap">© <span id="y"></span> Конный клуб «Волшебный лес», Златоуст</div>
-</footer>
- 
-<script>
-document.getElementById('y').textContent = new Date().getFullYear();
- 
-function sendForm(e) {
-  e.preventDefault();
-  const f = e.target;
-  const ok = document.getElementById('ok');
-  const btn = f.querySelector('button[type="submit"]');
-  btn.disabled = true;
-  btn.textContent = 'Отправка...';
- 
-  const text =
-    'Новая заявка с сайта!\n' +
-    'Имя: ' + f.name.value + '\n' +
-    'Телефон: ' + f.phone.value + '\n' +
-    (f.date.value ? 'Дата: ' + f.date.value + '\n' : '') +
-    (f.time.value ? 'Время: ' + f.time.value + '\n' : '') +
-    'Человек: ' + f.people.value + '\n' +
-    'Маршрут: ' + f.route.value + '\n' +
-    (f.comment.value ? 'Комментарий: ' + f.comment.value : '');
- 
-  const cbName = 'vkCb_' + Date.now();
-  window[cbName] = function(data) {
-    delete window[cbName];
-    btn.disabled = false;
-    btn.textContent = 'Отправить заявку';
-    if (data && data.response) {
-      ok.style.display = 'block';
-      ok.textContent = 'Спасибо! Заявка отправлена, мы свяжемся с вами.';
-      f.reset();
-    } else {
-      console.error('VK error:', data);
-      ok.style.display = 'block';
-      ok.innerHTML = 'Не удалось отправить автоматически. Пожалуйста, позвоните: <a href="tel:+79124042950"><b>+7 (912) 404-29-50</b></a> или напишите <a href="https://vk.ru/volshebstvo_zlat" target="_blank"><b>ВКонтакте</b></a>.';
-    }
-  };
- 
-  const p = new URLSearchParams();
-  p.append('access_token', 'vk1.a.4dc9BMBvJ9UdTWxGN6wk34Ft4QIR47t2C3tFvjrr7LJHOTyGMZypqGZd-OqqgKl8LNtmLZ1Y4Uq3Jp-NdjWgftuq43CVH18KkE5rhwiqv_vNNksuxlRypgWSdld6xLmuOHv114wcExvp5gcj0frZwz_fTlQpp0NZ2UGovY_M1k23_GtmDz9-HNbuzwde0e1F62IBrHaZWJhEIT-1TNqBzA');
-  p.append('user_id', '394867747');
-  p.append('random_id', String(Math.floor(Math.random() * 2147483647)));
-  p.append('message', text);
-  p.append('v', '5.199');
-  p.append('callback', cbName);
- 
-  const s = document.createElement('script');
-  s.src = 'https://api.vk.com/method/messages.send?' + p.toString();
-  s.onerror = function() {
-    delete window[cbName];
-    btn.disabled = false;
-    btn.textContent = 'Отправить заявку';
-    ok.style.display = 'block';
-    ok.innerHTML = 'Ошибка сети. Пожалуйста, позвоните: <a href="tel:+79124042950"><b>+7 (912) 404-29-50</b></a>.';
-  };
-  document.body.appendChild(s);
-  setTimeout(function(){ s.remove(); }, 10000);
-}
-</script>
+<header><div class="wrap nav"><div class="logo"><img src="logo.png" alt="Волшебный лес" style="height:48px;border-radius:8px"></div><nav class="menu" id="menu"><a href="#about">О клубе</a><a href="#horses">Лошади</a><a href="#prices">Цены</a><a href="#gallery">Фото</a><a href="#contacts">Контакты</a><a href="#book" class="btn">Записаться</a></nav><button class="burger" onclick="document.getElementById('menu').classList.toggle('open')">☰</button></div></header>
+<section class="hero"><div class="wrap"><h1>Конные прогулки в Златоусте</h1><p>Клуб «Волшебный лес». Спокойные лошади, инструктор рядом. Новичков водим в поводу. До 3 человек.</p><a href="#book" class="btn">Записаться</a> <a href="#prices" class="btn btn2">Цены</a><p class="note">Запись: <a href="tel:+79124042950">+7 (912) 404-29-50</a> · <a href="https://vk.ru/volshebstvo_zlat" target="_blank">ВКонтакте</a></p></div></section>
+<section id="about" class="white"><div class="wrap about"><div><h2>О клубе</h2><p>Златоуст, ул. Виктора Геппа, 203. Конные прогулки в спокойном темпе. Новичков водим в поводу. До 3 человек (3 лошади). Запись предварительная.</p></div><img src="2.jpg" alt="Лошади"></div></section>
+<section id="horses" class="white"><div class="wrap"><h2>Наши лошади</h2><p class="lead">Три спокойные лошади.</p><div class="cards"><div class="card"><h3>Лошадь 1</h3><p>Спокойная, для первой прогулки.</p></div><div class="card"><h3>Лошадь 2</h3><p>Выносливая, для часа.</p></div><div class="card"><h3>Лошадь 3</h3><p>Послушная, для походов.</p></div></div></div></section>
+<section id="prices"><div class="wrap"><h2>Маршруты и цены</h2><p class="lead">Цена за человека. Запись на 1–3 человек.</p><table><tr><th>Прогулка</th><th>Время</th><th>1 чел.</th><th>2 чел.</th><th>3 чел.</th></tr><tr><td>Короткая</td><td>30 мин</td><td>900 ₽</td><td>1 800 ₽</td><td>2 700 ₽</td></tr><tr><td>Прогулка</td><td>1 час</td><td>1 800 ₽</td><td>3 600 ₽</td><td>5 400 ₽</td></tr><tr><td>Поход</td><td>от 5 ч</td><td>от 5 000 ₽</td><td>от 10 000 ₽</td><td>от 15 000 ₽</td></tr></table></div></section>
+<section id="gallery" class="white"><div class="wrap"><h2>Фото</h2><div class="gal"><img src="3.jpg" alt="1"><img src="4.jpg" alt="2"><img src="5.jpg" alt="3"><img src="6.jpg" alt="4"></div></div></section>
+<section id="safety" class="dark"><div class="wrap"><h2>Безопасность</h2><ul><li>До 3 человек.</li><li>Приходите за 15 мин.</li><li>Брюки, закрытая обувь.</li><li>Дети со взрослыми.</li><li>При плохой погоде перенос.</li></ul></div></section>
+<section id="book" class="white"><div class="wrap"><h2>Записаться</h2><p class="lead">Только 1–3 человека. Стоимость меняется автоматически.</p><form id="f" autocomplete="off" onsubmit="sendForm(event)"><div class="row"><div><label>Имя *</label><input name="name" required placeholder="Имя"></div><div><label>Телефон *</label><input name="phone" type="tel" required placeholder="+7"></div><div><label>Дата</label><input name="date" type="date"></div><div><label>Время</label><input name="time" type="time"></div><div><label>Человек *</label><select id="people" name="people" onchange="calcPrice()"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></div><div><label>Маршрут *</label><select id="route" name="route" onchange="calcPrice()"><option value="900" data-name="30 минут">30 мин — 900 ₽/чел</option><option value="1800" data-name="1 час" selected>1 час — 1 800 ₽/чел</option><option value="5000" data-name="Поход от 5 часов">Поход (от 5 ч) — от 5 000 ₽/чел</option></select></div></div><div class="row"><div class="full" style="background:#f5efe4;padding:12px;border-radius:8px;font-weight:bold;color:#2c4128">Итого: <span id="totalPrice">3 600 ₽</span></div></div><div class="r
+Конный клуб "Волшебный лес". г. Златоуст
+Конный клуб "Волшебный лес". г. Златоуст
+1421 подписчик
+
+
+ow"><div class="full"><label>Комментарий</label><textarea name="comment" rows="2"></textarea></div></div><button class="btn" type="submit" style="width:100%">Отправить заявку</button><p style="font-size:13px;color:#777;margin-top:10px">Или позвоните: <a href="tel:+79124042950"><b>+7 (912) 404-29-50</b></a></p><div class="ok" id="ok">Спасибо! Заявка отправлена.</div></form></div></section>
+<section id="contacts"><div class="wrap"><h2>Контакты</h2><div class="grid2"><ul class="contact"><li>📍 Златоуст, ул. Виктора Геппа, 203</li><li>📞 <a href="tel:+79124042950">+7 (912) 404-29-50</a></li><li>💬 <a href="https://vk.ru/volshebstvo_zlat">vk.ru/volshebstvo_zlat</a></li><li>🕒 По записи, до 3 человек</li></ul><iframe src="https://yandex.ru/map-widget/v1/?ll=59.642312%2C55.158308&z=17&pt=59.642312,55.158308,pm2rdm" width="100%" height="250" frameborder="0" style="border-radius:12px;border:1px solid #e0d6c3;display:block" loading="lazy"></iframe></div></div></section>
+<footer><div class="wrap">© <span id="y"></span> Конный клуб «Волшебный лес», Златоуст</div></footer>
+<script src="script.js"></script>
 </body>
 </html>
- 
